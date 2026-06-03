@@ -143,64 +143,9 @@ async def my_agent(ctx: agents.JobContext):
         )
         ctx.shutdown()
 
-    # await session.generate_reply(
-    #     instructions="Hello, this is an automated call. How can I help you today?"
-    # )
+
 
 
 if __name__ == "__main__":
     agents.cli.run_app(server)
 
-
-
-
-
-
-
-# async def entrypoint(ctx: JobContext):
-#     print("🤖 AGENT JOB RECEIVED:", ctx.room.name)
-#
-#     agent = VoicePipelineAgent(
-#         stt="assemblyai/universal-streaming:en",
-#         llm="openai/gpt-4.1-mini",
-#         tts="cartesia/sonic-3:9626c31c-bec5-4cca-baa8-f8ba9e84c8bc",
-#         vad=silero.VAD.load(),
-#         turn_detection=MultilingualModel(),
-#     )
-#
-#     await agent.start(
-#         room=ctx.room,
-#         agent=Assistant(),
-#         room_options=room_io.RoomOptions(
-#             audio_input=room_io.AudioInputOptions(
-#                 noise_cancellation=lambda
-#                     params: noise_cancellation.BVCTelephony() if params.participant.kind == rtc.ParticipantKind.PARTICIPANT_KIND_SIP else noise_cancellation.BVC(),
-#             ),
-#         ),
-#     )
-#
-#     # 🔑 WAIT FOR SIP PARTICIPANT
-#     sip_participant = await ctx.wait_for_participant(
-#         kind=[rtc.ParticipantKind.PARTICIPANT_KIND_SIP]
-#     )
-#
-#     print("📞 SIP participant connected:", sip_participant.identity)
-#
-#     # small carrier-safe delay
-#     await asyncio.sleep(0.5)
-#
-#     # 🔊 SPEAK
-#     await agent.say("Hello, this is an automated call. How can I help you today?")
-#
-#
-# # -----------------------------
-# # Run Worker
-# # -----------------------------
-#
-# if __name__ == "__main__":
-#     cli.run_app(
-#         WorkerOptions(
-#             entrypoint_fnc=entrypoint,
-#             agent_name="TelephoneAgent",  # 🔑 MUST MATCH SIP CALL
-#         )
-#     )

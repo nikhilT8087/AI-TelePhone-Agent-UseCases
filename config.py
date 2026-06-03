@@ -1,13 +1,57 @@
-import os
-from dotenv import load_dotenv
-load_dotenv(".env.local")
+from pathlib import Path
 
-LIVEKIT_URL = os.getenv("LIVEKIT_URL")
-LIVEKIT_API_KEY = os.getenv("LIVEKIT_API_KEY")
-LIVEKIT_API_SECRET = os.getenv("LIVEKIT_API_SECRET")
+from pydantic_settings import (
+    BaseSettings,
+    SettingsConfigDict,
+)
 
-SIP_TRUNK_ID = os.getenv("LIVEKIT_SIP_TRUNK_ID")
 
-FROM_PHONE = os.getenv("FROM_PHONE")   # your LiveKit number
+class Settings(BaseSettings):
 
-AGENT_NAME = "TelephoneAgent"
+    # ─────────────────────────────────────────
+    # Twilio
+    # ─────────────────────────────────────────
+
+    TWILIO_ACCOUNT_SID: str
+    TWILIO_AUTH_TOKEN: str
+    TWILIO_FROM_NUMBER: str
+
+    # ─────────────────────────────────────────
+    # LiveKit
+    # ─────────────────────────────────────────
+
+    LIVEKIT_URL: str
+    LIVEKIT_API_KEY: str
+    LIVEKIT_API_SECRET: str
+    LIVEKIT_SIP_URI: str
+
+
+    # ─────────────────────────────────────────
+    # Mongo
+    # ─────────────────────────────────────────
+
+    MONGODB_URL: str = "mongodb://localhost:27017"
+
+    MONGODB_DB_NAME: str = "voice_agent"
+
+    # ─────────────────────────────────────────
+    # App
+    # ─────────────────────────────────────────
+
+    BASE_URL: str = "http://localhost:8000"
+
+    # ─────────────────────────────────────────
+    # Pydantic Config
+    # ─────────────────────────────────────────
+
+    model_config = SettingsConfigDict(
+        env_file=str(
+            Path(__file__).resolve().parent / ".env"
+        ),
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
+    )
+
+
+settings = Settings()
